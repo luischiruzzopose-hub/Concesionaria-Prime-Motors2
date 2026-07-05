@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Motors | Concesionaria Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav" id="inicio">
+    <a class="brand" href="#inicio" aria-label="Inicio Prime Motors"><span>PM</span><b>Prime Motors</b></a>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/59899366787" target="_blank">WhatsApp</a>
+    <button class="menu" id="menuBtn">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Portada Prime Motors">
+      <div class="hero-bg"></div>
+      <div class="hero-bottom">
+        <div class="trust-pill"><span>✓</span> Vehículos verificados</div>
+        <div class="trust-pill"><span>★</span> Unidades premium</div>
+        <div class="trust-pill"><span>☎</span> Asesoramiento personalizado</div>
+      </div>
+    </section>
+
+    <section class="search-panel reveal">
+      <div class="field"><label>Marca</label><select id="brandSelect"><option value="Todos">Todas</option><option>Ford</option><option>Chevrolet</option><option>BMW</option></select></div>
+      <div class="field"><label>Modelo</label><input id="search" placeholder="Buscar modelo..." /></div>
+      <div class="field"><label>Tipo</label><select id="typeSelect"><option value="Todos">Todos</option><option>SUV</option><option>Pickup</option><option>Sedán</option></select></div>
+      <button id="clearFilters">Limpiar filtros</button>
+    </section>
+
+    <section class="intro reveal">
+      <p class="eyebrow">Concesionaria premium multimarca</p>
+      <h1>Una experiencia digital pensada para vender autos con más presencia, confianza y velocidad.</h1>
+      <p>Catálogo visual, filtros por marca, galería interactiva, fichas modernas y contacto directo por WhatsApp para convertir visitas en consultas reales.</p>
+    </section>
+
+    <section id="marcas" class="section reveal">
+      <div class="section-head">
+        <p class="eyebrow">Marcas disponibles</p>
+        <h2>Explorá el stock por marca</h2>
+      </div>
+      <div class="brand-tabs">
+        <button class="filter active" data-brand="Todos">Todos</button>
+        <button class="filter" data-brand="Ford">Ford</button>
+        <button class="filter" data-brand="Chevrolet">Chevrolet</button>
+        <button class="filter" data-brand="BMW">BMW</button>
+      </div>
+    </section>
+
+    <section id="catalogo" class="section catalog reveal">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">Catálogo interactivo</p>
+          <h2>Vehículos destacados</h2>
+        </div>
+        <p class="muted">Abrí cada ficha para ver más fotos y consultar directo por WhatsApp.</p>
+      </div>
+      <div id="carGrid" class="grid"></div>
+    </section>
+
+    <section id="experiencia" class="experience reveal">
+      <div>
+        <p class="eyebrow">Experiencia premium</p>
+        <h2>Una web moderna para automotoras que quieren destacar.</h2>
+        <p>Diseño oscuro premium, tarjetas animadas, galerías fullscreen, filtros y llamados a la acción claros para que el cliente encuentre rápido el vehículo que busca.</p>
+      </div>
+      <div class="features">
+        <article><strong>01</strong><h3>Galería fullscreen</h3><p>Fotos grandes y navegación por vehículo.</p></article>
+        <article><strong>02</strong><h3>Filtros inteligentes</h3><p>Por marca, modelo y categoría.</p></article>
+        <article><strong>03</strong><h3>Consulta inmediata</h3><p>Botón directo a WhatsApp.</p></article>
+        <article><strong>04</strong><h3>Test drive</h3><p>Formulario listo para captar interesados.</p></article>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact reveal">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>Agendá una visita o test drive</h2>
+        <p>En la versión final, este formulario puede enviar directo a WhatsApp, email o una base de datos de consultas.</p>
+      </div>
+      <form onsubmit="sendLead(event)">
+        <input id="name" placeholder="Nombre" required>
+        <input id="phone" placeholder="Teléfono" required>
+        <select id="interest"><option>Vehículo de interés</option></select>
+        <button class="btn primary">Solicitar contacto</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Prime Motors</strong><span>Demo web premium para automotoras · Creado por WebStudioLC</span>
+  </footer>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <button id="closeModal" class="modal-close">×</button>
+    <button id="prev" class="modal-arrow left">‹</button>
+    <img id="modalImg" alt="Vehículo seleccionado">
+    <button id="next" class="modal-arrow right">›</button>
+    <div class="modal-caption"><p id="modalTitle"></p><a id="modalWhats" target="_blank">Consultar por WhatsApp</a></div>
+  </div>
+
+  <script>
+    const CARS = [
+      {brand:'Ford', model:'F-150 Raptor', type:'Pickup', price:'Consultar', tag:'Pickup premium', year:'2026', km:'0 km', engine:'3.5 V6 EcoBoost', trans:'Automática', images:['D_NQ_NP_2X_611688-MLU113063915633_062026-F.webp','D_NQ_NP_2X_636665-MLU111937595754_062026-F.webp','D_NQ_NP_2X_714482-MLU113062583157_062026-F.webp','D_NQ_NP_2X_873335-MLU113064987771_062026-F.webp','D_NQ_NP_2X_971561-MLU111963254400_062026-F.webp']},
+      {brand:'Ford', model:'Territory Titanium', type:'SUV', price:'Consultar', tag:'SUV familiar', year:'2026', km:'0 km', engine:'1.5 Turbo', trans:'Automática', images:['D_NQ_NP_718126-MLU113101098091_062026-L.webp','D_NQ_NP_730419-MLU113102104873_062026-L.webp','D_NQ_NP_818161-MLU113102074681_062026-L.webp','D_NQ_NP_834757-MLU113102074701_062026-L.webp','D_NQ_NP_918600-MLU111972480536_062026-L.webp','D_NQ_NP_927966-MLU113101363417_062026-L.webp']},
+      {brand:'Chevrolet', model:'Onix Plus LT', type:'Sedán', price:'Consultar', tag:'Sedán eficiente', year:'2026', km:'0 km', engine:'1.0 Turbo', trans:'Manual/Auto', images:['D_NQ_NP_2X_630033-MLU106420513491_022026-F.webp','D_NQ_NP_2X_712991-MLU106420513463_022026-F.webp','D_NQ_NP_2X_736887-MLU106420513479_022026-F.webp','D_NQ_NP_2X_844707-MLU106420513451_022026-F.webp']},
+      {brand:'Chevrolet', model:'Tracker RS', type:'SUV', price:'Consultar', tag:'SUV deportiva', year:'2026', km:'0 km', engine:'1.2 Turbo', trans:'Automática', images:['D_NQ_NP_2X_644152-MLU112207185870_062026-F.webp','D_NQ_NP_2X_678205-MLU110411591514_052026-F.webp','D_NQ_NP_2X_681850-MLU112207185854_062026-F.webp','D_NQ_NP_2X_698272-MLU110411591524_052026-F.webp','D_NQ_NP_2X_749602-MLU112207185868_062026-F.webp','D_NQ_NP_2X_799270-MLU110411591516_052026-F.webp','D_NQ_NP_2X_887818-MLU110411591540_052026-F.webp']},
+      {brand:'BMW', model:'iX3 Electric', type:'SUV', price:'Consultar', tag:'SUV eléctrica', year:'2025', km:'10.000 km', engine:'Eléctrico', trans:'Automática', images:['D_NQ_NP_2X_633458-MLU112538334470_062026-F.webp','D_NQ_NP_2X_639965-MLU112538717720_062026-F.webp','D_NQ_NP_2X_736208-MLU112538364024_062026-F.webp','D_NQ_NP_2X_824391-MLU87491911365_072025-F.webp','D_NQ_NP_2X_907894-MLU87165380016_072025-F.webp']},
+      {brand:'BMW', model:'X3 M Sport', type:'SUV', price:'Consultar', tag:'SUV premium', year:'2025', km:'0 km', engine:'2.0 TwinPower', trans:'Automática', images:['D_NQ_NP_2X_675922-MLU82862228584_032025-F.webp','D_NQ_NP_2X_701799-MLU87165320492_072025-F.webp','D_NQ_NP_2X_707653-MLU83150676751_032025-F.webp','D_NQ_NP_2X_710522-MLU82862344838_032025-F.webp','D_NQ_NP_2X_845769-MLU112538363976_062026-F.webp','D_NQ_NP_2X_874008-MLU87165034196_072025-F.webp','D_NQ_NP_2X_886679-MLU83150706709_032025-F.webp','D_NQ_NP_2X_919275-MLU112538835796_062026-F.webp']}
+    ];
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
